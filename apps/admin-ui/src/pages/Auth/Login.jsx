@@ -10,7 +10,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const { config } = useConfig();
 
   const handleLogin = async (e) => {
@@ -22,6 +22,7 @@ const Login = () => {
       const user = await login(email, password);
       
       if (user.role === ROLES.CUSTOMER) {
+        logout();
         throw new Error('Access denied. Admin or Super Admin privileges required.');
       }
 
@@ -83,17 +84,7 @@ const Login = () => {
                 placeholder="••••••••"
               />
             </div>
-
-            <div className="flex items-center justify-between mt-2">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="rounded text-primary focus:ring-primary" />
-                <span className="text-sm text-text-secondary">Remember me</span>
-              </label>
-              <a href="#" className="text-sm text-primary hover:underline font-medium">Forgot password?</a>
-            </div>
             
-
-
             <button
               type="submit"
               disabled={loading}

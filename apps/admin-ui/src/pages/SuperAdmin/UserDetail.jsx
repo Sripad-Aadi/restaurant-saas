@@ -33,8 +33,11 @@ const UserDetail = () => {
     isActive: true
   });
 
+  const [stores, setStores] = useState([]);
+
   useEffect(() => {
     fetchUser();
+    fetchStores();
   }, [id]);
 
   const fetchUser = async () => {
@@ -53,6 +56,15 @@ const UserDetail = () => {
       console.error('Failed to fetch user', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchStores = async () => {
+    try {
+      const response = await api.get('/stores');
+      setStores(response.data.data);
+    } catch (err) {
+      console.error('Failed to fetch stores', err);
     }
   };
 
@@ -75,8 +87,9 @@ const UserDetail = () => {
     try {
       await api.patch(`/users/${id}/status`);
       await fetchUser();
+      setModalConfig({ isOpen: false });
     } catch (err) {
-      alert('Failed to update status',err);
+      alert('Failed to update status', err);
     }
   };
 
@@ -132,6 +145,20 @@ const UserDetail = () => {
           </div>
           
           <div className="flex gap-2">
+            <button 
+              onClick={() => setModalConfig({ 
+                isOpen: true, 
+                type: 'status', 
+                title: user.isActive ? 'Deactivate User Account' : 'Activate User Account', 
+                message: user.isActive 
+                  ? 'Are you sure you want to deactivate this user? They will be blocked from logging into the platform.' 
+                  : 'Are you sure you want to activate this user? Their platform access will be restored.',
+              })}
+              className="p-2.5 text-text-muted hover:text-error hover:bg-error/10 rounded-xl transition-all"
+              title={user.isActive ? 'Deactivate User' : 'Activate User'}
+            >
+              {user.isActive ? <Ban className="w-5 h-5" /> : <CheckCircle2 className="w-5 h-5" />}
+            </button>
             <button 
               onClick={() => setModalConfig({ 
                 isOpen: true, 
@@ -229,6 +256,30 @@ const UserDetail = () => {
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="w-full p-3 border border-border-light rounded-xl focus:ring-2 focus:ring-primary/20 outline-none" 
                   />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1.5">Assigned Role</label>
+                  <select 
+                    value={formData.role}
+                    onChange={(e) => setFormData({...formData, role: e.target.value})}
+                    required
+                    className="w-full p-3 border border-border-light rounded-xl focus:ring-2 focus:ring-primary/20 outline-none font-medium text-sm"
+                  >
+                    <option value={ROLES.ADMIN}>Admin</option>
+                    <option value={ROLES.SUPER_ADMIN}>Super Admin</option>
+                    <option value={ROLES.CUSTOMER}>Customer</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1.5">Linked Restaurant</label>
+                  <select 
+                    value={formData.storeId}
+                    onChange={(e) => setFormData({...formData, storeId: e.target.value})}
+                    className="w-full p-3 border border-border-light rounded-xl focus:ring-2 focus:ring-primary/20 outline-none font-medium text-sm"
+                  >
+                    <option value="">No Store Assigned</option>
+                    {stores.map(s => <option key={s._id} value={s._id}>{s.name}</option>)}
+                  </select>
                 </div>
               </div>
 

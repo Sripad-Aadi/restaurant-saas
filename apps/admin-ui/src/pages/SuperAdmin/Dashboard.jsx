@@ -6,6 +6,13 @@ import DataTable from '../../components/DataTable';
 import { LineChart, Line, XAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import api from '../../api';
 
+const COLOR_CLASSES = {
+  primary: 'bg-primary/10 text-primary',
+  success: 'bg-success/10 text-success',
+  warning: 'bg-warning/10 text-warning',
+  info: 'bg-info/10 text-info',
+};
+
 const KPICard = ({ title, value, subtitle, icon: Icon, color, trend }) => (
   <div className="bg-card-white border border-border-light p-6 rounded-xl shadow-sm">
     <div className="flex justify-between items-start mb-4">
@@ -13,7 +20,7 @@ const KPICard = ({ title, value, subtitle, icon: Icon, color, trend }) => (
         <p className="text-sm font-medium text-text-secondary">{title}</p>
         <h3 className="text-2xl font-bold text-text-primary mt-1">{value}</h3>
       </div>
-      <div className={`p-3 rounded-lg bg-${color}/10 text-${color}`}>
+      <div className={`p-3 rounded-lg ${COLOR_CLASSES[color] || COLOR_CLASSES.primary}`}>
         <Icon className="w-5 h-5" />
       </div>
     </div>

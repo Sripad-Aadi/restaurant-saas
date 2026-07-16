@@ -8,6 +8,11 @@ const SecurityLogs = () => {
   const [pagination, setPagination] = useState({ page: 1, total: 0, pages: 1 });
   const [filters, setFilters] = useState({ action: '', user: '' });
   
+  const handleFilterChange = (newFilters) => {
+    setFilters(newFilters);
+    setPagination(prev => ({ ...prev, page: 1 }));
+  };
+  
   const [actions, setActions] = useState([
     'USER_LOGIN', 'USER_LOGOUT', 'USER_REGISTER', 'SETTINGS_UPDATED', 
     'STORE_DEACTIVATED', 'STORE_ACTIVATED', 'PASSWORD_RESET', 'FORCE_LOGOUT'
@@ -63,7 +68,7 @@ const SecurityLogs = () => {
           <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
           <select 
             value={filters.action} 
-            onChange={(e) => setFilters({...filters, action: e.target.value, page: 1})}
+            onChange={(e) => handleFilterChange({...filters, action: e.target.value})}
             className="w-full pl-12 pr-4 py-3 bg-light-bg/50 border border-border-light rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none font-bold text-sm appearance-none"
           >
             <option value="">All Action Types</option>
@@ -77,7 +82,7 @@ const SecurityLogs = () => {
             type="text" 
             placeholder="Search by User ID..."
             value={filters.user}
-            onChange={(e) => setFilters({...filters, user: e.target.value, page: 1})}
+            onChange={(e) => handleFilterChange({...filters, user: e.target.value})}
             className="w-full pl-12 pr-4 py-3 bg-light-bg/50 border border-border-light rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none font-bold text-sm"
           />
         </div>

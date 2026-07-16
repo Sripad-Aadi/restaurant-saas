@@ -36,9 +36,7 @@ const AdminLayout = () => {
         <nav className="flex-1 overflow-y-auto py-6 px-3">
           <SidebarLink to="/admin/dashboard" icon={LayoutDashboard}>Dashboard</SidebarLink>
           <SidebarLink to="/admin/orders" icon={CheckSquare}>Live Orders</SidebarLink>
-          <div className="my-2 ml-4 pl-4 border-l border-white/10">
-             <SidebarLink to="/admin/menu" icon={Utensils}>Menu</SidebarLink>
-          </div>
+          <SidebarLink to="/admin/menu" icon={Utensils}>Menu</SidebarLink>
           <SidebarLink to="/admin/tables" icon={Hash}>Tables & QR</SidebarLink>
           <SidebarLink to="/admin/analytics" icon={BarChart2}>Analytics</SidebarLink>
           

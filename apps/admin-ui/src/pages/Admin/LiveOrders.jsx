@@ -17,11 +17,26 @@ const LiveOrders = () => {
   const [activeTab, setActiveTab] = useState('Active');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [storeName, setStoreName] = useState('RESTAURANT');
   const socketRef = useRef(null);
   
   const tabs = ['Active', 'PENDING', 'CONFIRMED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED'];
 
   const [isConnected, setIsConnected] = useState(false);
+
+  useEffect(() => {
+    const fetchStoreName = async () => {
+      try {
+        const res = await api.get('/stores/me');
+        if (res.data?.success && res.data?.data?.name) {
+          setStoreName(res.data.data.name);
+        }
+      } catch (err) {
+        console.error('Failed to fetch store name', err);
+      }
+    };
+    fetchStoreName();
+  }, []);
 
   const fetchOrders = async (isInitial = false) => {
     if (isInitial) setLoading(true);
@@ -179,7 +194,7 @@ const LiveOrders = () => {
           </style>
         </head>
         <body>
-          <h2>RESTAURANT</h2>
+          <h2>${storeName.toUpperCase()}</h2>
           <div class="center">Order: ${order.orderNumber}</div>
           <div class="center">Table: ${order.tableNumber || 'Takeaway'}</div>
           <div class="center">${new Date(order.createdAt).toLocaleString()}</div>

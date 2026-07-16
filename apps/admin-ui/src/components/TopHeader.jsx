@@ -1,24 +1,20 @@
 import React from 'react';
-import { Bell, User } from 'lucide-react';
+import { User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 
-const TopHeader = ({ breadcrumb, isSuperAdmin = false }) => {
+const TopHeader = ({ breadcrumb, isSuperAdmin }) => {
   const { user, logout } = useAuth();
+
+  const settingsPath = isSuperAdmin ? '/superadmin/settings' : '/admin/settings';
   
   return (
     <header className="h-[64px] bg-card-white border-b border-border-light flex items-center justify-between px-6 sticky top-0 z-10 w-full">
       <div className="flex items-center gap-4">
-        {isSuperAdmin && (
-          <span className="bg-error text-white text-xs font-bold px-2 py-1 rounded truncate">SUPER ADMIN</span>
-        )}
         <h2 className="text-text-primary font-semibold text-lg">{breadcrumb}</h2>
       </div>
       
       <div className="flex items-center gap-4">
-        <button className="relative p-2 text-text-secondary hover:text-primary transition-colors">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
-        </button>
         
         <div className="h-8 w-px bg-border-light"></div>
         
@@ -27,9 +23,9 @@ const TopHeader = ({ breadcrumb, isSuperAdmin = false }) => {
             <span className="text-sm font-semibold text-text-primary">{user?.name || 'Administrator'}</span>
             <span className="text-xs text-text-muted cursor-pointer hover:text-error" onClick={logout}>Logout</span>
           </div>
-          <div className="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold">
+          <Link to={settingsPath} title="Profile Settings" className="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold hover:bg-primary/20 hover:scale-105 transition-all">
             <User className="w-5 h-5" />
-          </div>
+          </Link>
         </div>
       </div>
     </header>

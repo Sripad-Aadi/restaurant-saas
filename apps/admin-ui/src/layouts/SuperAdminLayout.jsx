@@ -26,7 +26,10 @@ const SuperAdminLayout = () => {
       <aside className="w-[240px] bg-dark-bg text-white flex-shrink-0 flex flex-col relative">
         <div className="h-[72px] flex flex-col justify-center px-6 border-b border-white/10 shrink-0 bg-white/[0.02]">
           <h1 className="text-xl font-black text-white tracking-tighter">{config.platformName}</h1>
-          <span className="text-[9px] text-error font-black uppercase tracking-[0.2em] bg-error/10 border border-error/20 inline-block px-1.5 py-0.5 rounded w-max mt-1">Super Admin Panel</span>
+          <div className="flex items-center gap-1.5 opacity-50">
+          <div className="w-1.5 h-1.5 bg-success rounded-full animate-pulse"></div>
+            <span className="text-[10px] text-text-muted font-bold uppercase tracking-widest">Admin Dashboard</span>
+          </div>
         </div>
         
         <nav className="flex-1 overflow-y-auto py-6 px-3">

@@ -96,7 +96,7 @@ const Subscriptions = () => {
     <div className="max-w-7xl mx-auto h-full flex flex-col">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-3xl font-black text-text-primary tracking-tight">SUBSCRIPTION MANAGEMENT</h2>
+          <h2 className="text-3xl font-black text-text-primary tracking-tight">Subscription Management</h2>
           <p className="text-text-secondary mt-1 font-medium italic">Manage pricing tiers, commission rates, and monitor platform revenue.</p>
         </div>
         <button 
@@ -291,6 +291,18 @@ const Subscriptions = () => {
                       placeholder="5"
                     />
                   </div>
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-2 tracking-widest">Billing Cycle</label>
+                  <select 
+                    value={formData.billingCycle} 
+                    onChange={(e) => setFormData({...formData, billingCycle: e.target.value})} 
+                    required 
+                    className="w-full p-4 bg-light-bg/30 border border-border-light rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none font-medium"
+                  >
+                    <option value="monthly">Monthly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
                 </div>
               </div>
 

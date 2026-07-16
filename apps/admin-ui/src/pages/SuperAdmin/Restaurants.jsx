@@ -101,10 +101,37 @@ const Restaurants = () => {
     setError('');
   };
 
-  const confirmDeactivation = async () => {
+  const handleToggleStatus = (storeId, isActive) => {
+    if (isActive) {
+      setModalConfig({
+        isOpen: true,
+        storeId,
+        type: 'deactivate',
+        title: 'Deactivate Restaurant',
+        message: 'Are you sure you want to deactivate this restaurant? All associated admin and customer access will be suspended immediately.',
+        confirmText: 'Yes, Deactivate'
+      });
+    } else {
+      setModalConfig({
+        isOpen: true,
+        storeId,
+        type: 'activate',
+        title: 'Activate Restaurant',
+        message: 'Are you sure you want to activate this restaurant? All associated admin and customer access will be restored immediately.',
+        confirmText: 'Yes, Activate'
+      });
+    }
+  };
+
+  const confirmToggleStatus = async () => {
     try {
-      await api.patch(`/stores/${modalConfig.storeId}/deactivate`);
+      if (modalConfig.type === 'deactivate') {
+        await api.patch(`/stores/${modalConfig.storeId}/deactivate`);
+      } else {
+        await api.patch(`/stores/${modalConfig.storeId}/activate`);
+      }
       fetchStores();
+      setModalConfig({ isOpen: false, storeId: null, type: null });
     } catch (err) {
       console.error(err);
     }
@@ -132,12 +159,22 @@ const Restaurants = () => {
     { header: 'Status', accessor: 'status', render: (row) => <StatusBadge status={row.status} /> },
     { header: 'Created', accessor: 'created' },
     { header: 'Actions', accessor: 'actions', render: (row) => (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
         <button 
           onClick={() => navigate(`/superadmin/restaurants/${row.id}`)}
           className="px-4 py-1.5 text-xs font-bold rounded-lg bg-info/10 text-info hover:bg-info/20 transition-all active:scale-95"
         >
           View Details
+        </button>
+        <button 
+          onClick={() => handleToggleStatus(row.id, row.rawStatus)}
+          className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 ${
+            row.rawStatus 
+              ? 'bg-error/10 text-error hover:bg-error/20' 
+              : 'bg-success/10 text-success hover:bg-success/20'
+          }`}
+        >
+          {row.rawStatus ? 'Deactivate' : 'Activate'}
         </button>
       </div>
     )}
@@ -197,14 +234,15 @@ const Restaurants = () => {
          )}
       </div>
 
-      {/* Deactivation Confirmation Modal */}
+      {/* Deactivation/Activation Confirmation Modal */}
       <ConfirmationModal 
         isOpen={modalConfig.isOpen}
         onClose={() => setModalConfig({ ...modalConfig, isOpen: false })}
-        onConfirm={confirmDeactivation}
-        title="Deactivate Restaurant"
-        message="Are you sure you want to deactivate this restaurant? All associated admin and customer access will be suspended immediately."
-        confirmText="Yes, Deactivate"
+        onConfirm={confirmToggleStatus}
+        title={modalConfig.title || 'Confirm Action'}
+        message={modalConfig.message || ''}
+        confirmText={modalConfig.confirmText || 'Confirm'}
+        type={modalConfig.type === 'deactivate' ? 'danger' : 'primary'}
       />
 
       {/* Slide-over Drawer - Add Restaurant */}

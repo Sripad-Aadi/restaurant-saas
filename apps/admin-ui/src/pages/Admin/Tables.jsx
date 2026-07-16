@@ -4,7 +4,7 @@ import StatusBadge from '../../components/StatusBadge';
 import TableDrawer from './components/TableDrawer';
 import QRModal from './components/QRModal';
 import ConfirmationModal from '../../components/ConfirmationModal';
-import api from '../../api';
+import api, { getAccessToken } from '../../api';
 import { createSocketConnection } from '../../socket';
 import { SOCKET_EVENTS } from '@restaurant-saas/shared';
 
@@ -23,7 +23,7 @@ const Tables = () => {
     fetchTables();
     
     // Socket.io integration
-    const token = localStorage.getItem('token');
+    const token = getAccessToken();
     socketRef.current = createSocketConnection('/tables', token);
     
     socketRef.current.on(SOCKET_EVENTS.TABLE_STATUS_UPDATED, (data) => {
