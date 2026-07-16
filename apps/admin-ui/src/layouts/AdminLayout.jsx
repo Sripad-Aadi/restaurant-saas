@@ -39,10 +39,7 @@ const AdminLayout = () => {
           <SidebarLink to="/admin/menu" icon={Utensils}>Menu</SidebarLink>
           <SidebarLink to="/admin/tables" icon={Hash}>Tables & QR</SidebarLink>
           <SidebarLink to="/admin/analytics" icon={BarChart2}>Analytics</SidebarLink>
-          
-          <div className="my-2 ml-4 pl-4 border-l border-white/10 mt-auto pt-4">
-             <SidebarLink to="/admin/settings" icon={Settings}>Settings</SidebarLink>
-          </div>
+          <SidebarLink to="/admin/settings" icon={Settings}>Settings</SidebarLink>
         </nav>
 
         {/* Support Footer */}

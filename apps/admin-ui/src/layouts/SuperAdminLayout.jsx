@@ -28,7 +28,7 @@ const SuperAdminLayout = () => {
           <h1 className="text-xl font-black text-white tracking-tighter">{config.platformName}</h1>
           <div className="flex items-center gap-1.5 opacity-50">
           <div className="w-1.5 h-1.5 bg-success rounded-full animate-pulse"></div>
-            <span className="text-[10px] text-text-muted font-bold uppercase tracking-widest">Admin Dashboard</span>
+            <span className="text-[10px] text-text-muted font-bold uppercase tracking-widest">Super Admin Dashboard</span>
           </div>
         </div>
         
@@ -38,11 +38,8 @@ const SuperAdminLayout = () => {
           <SidebarLink to="/superadmin/subscriptions" icon={CreditCard}>Subscriptions</SidebarLink>
           <SidebarLink to="/superadmin/users" icon={Users}>Users</SidebarLink>
           <SidebarLink to="/superadmin/analytics" icon={BarChart2}>Analytics</SidebarLink>
-          
-          <div className="my-2 ml-4 pl-4 border-l border-white/10 mt-auto pt-4">
-             <SidebarLink to="/superadmin/security" icon={Shield}>Security Logs</SidebarLink>
-             <SidebarLink to="/superadmin/settings" icon={Settings}>Settings</SidebarLink>
-          </div>
+          <SidebarLink to="/superadmin/security" icon={Shield}>Security Logs</SidebarLink>
+          <SidebarLink to="/superadmin/settings" icon={Settings}>Settings</SidebarLink>
         </nav>
       </aside>
 
