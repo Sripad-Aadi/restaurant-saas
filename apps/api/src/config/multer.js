@@ -1,8 +1,8 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import { createRequire } from 'module';
 import { v2 as cloudinary } from 'cloudinary';
+import { CloudinaryStorage } from 'multer-storage-cloudinary-v2';
 
 const require = createRequire(import.meta.url);
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
